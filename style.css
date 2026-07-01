@@ -1,0 +1,198 @@
+:root {
+  color-scheme: dark;
+  --bg-0: #070913;
+  --bg-1: #10182a;
+  --bg-2: #160f1f;
+  --panel: rgba(18, 24, 40, 0.86);
+  --panel-border: #2a3552;
+  --text: #f6f8ff;
+  --muted: #94a0bb;
+  --cyan: #49d9ff;
+  --green: #79ffb5;
+  --amber: #ffd26d;
+  --red: #ff5d78;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-width: 320px;
+  overflow: hidden;
+  color: var(--text);
+  font-family: "Segoe UI", system-ui, -apple-system, BlinkMacSystemFont, sans-serif;
+  background:
+    linear-gradient(180deg, var(--bg-1), var(--bg-0) 55%, var(--bg-2));
+}
+
+button {
+  font: inherit;
+}
+
+.game-shell {
+  width: min(100vw, 860px);
+  height: 100dvh;
+  margin: 0 auto;
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  gap: 10px;
+  padding: 12px;
+}
+
+.hud-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(112px, 1fr));
+  gap: 8px;
+}
+
+.hud-tile {
+  min-width: 0;
+  padding: 8px 10px;
+  border: 1px solid var(--panel-border);
+  border-radius: 8px;
+  background: var(--panel);
+}
+
+.label {
+  display: block;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0;
+}
+
+.hud-tile strong {
+  display: block;
+  margin-top: 3px;
+  font-size: clamp(1rem, 4vw, 1.28rem);
+  line-height: 1.1;
+}
+
+.stage-wrap {
+  position: relative;
+  min-height: 0;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+}
+
+canvas {
+  display: block;
+  width: min(100%, 72vh);
+  height: auto;
+  aspect-ratio: 6 / 7;
+  border: 1px solid #27324a;
+  border-radius: 8px;
+  background: #05070d;
+  box-shadow: 0 18px 60px rgba(0, 0, 0, 0.42);
+}
+
+.overlay {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  padding: 18px;
+  background: rgba(5, 7, 13, 0.34);
+}
+
+.overlay.hidden {
+  display: none;
+}
+
+.overlay-panel {
+  width: min(90%, 360px);
+  padding: 22px;
+  border: 1px solid rgba(73, 217, 255, 0.28);
+  border-radius: 8px;
+  background: rgba(14, 18, 30, 0.9);
+  box-shadow: 0 16px 45px rgba(0, 0, 0, 0.38);
+  text-align: center;
+}
+
+.overlay-panel h1 {
+  margin: 0;
+  color: var(--cyan);
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  line-height: 0.95;
+  letter-spacing: 0;
+}
+
+.overlay-panel p {
+  min-height: 1.5em;
+  margin: 14px 0 18px;
+  color: var(--text);
+}
+
+.overlay-panel button,
+.touch-controls button {
+  border: 1px solid #40506f;
+  border-radius: 8px;
+  background: #1f2940;
+  color: var(--text);
+  cursor: pointer;
+}
+
+.overlay-panel button {
+  min-width: 128px;
+  min-height: 42px;
+  padding: 8px 18px;
+  font-weight: 800;
+}
+
+.overlay-panel button:focus-visible,
+.touch-controls button:focus-visible {
+  outline: 3px solid rgba(73, 217, 255, 0.42);
+  outline-offset: 2px;
+}
+
+.touch-controls {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+}
+
+.touch-controls button {
+  height: 52px;
+  font-size: 1.1rem;
+  font-weight: 900;
+  touch-action: none;
+  user-select: none;
+}
+
+.touch-controls button:active {
+  transform: translateY(1px);
+  background: #293752;
+}
+
+@media (min-width: 760px) and (pointer: fine) {
+  .touch-controls {
+    display: none;
+  }
+
+  .game-shell {
+    padding-bottom: 16px;
+  }
+}
+
+@media (max-height: 720px) {
+  .game-shell {
+    gap: 6px;
+    padding: 8px;
+  }
+
+  .hud-tile {
+    padding: 6px 8px;
+  }
+
+  .touch-controls button {
+    height: 44px;
+  }
+}
